@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_b3_quotes
+    description: "Cleaned, deduplicated daily B3 COTAHIST quotes with corporate-action anomaly detection."
+    columns:
+      - name: trade_date
+        description: "B3 trading session date."
+        data_tests: [not_null]
+      - name: ticker
+        description: "Normalized uppercase B3 ticker."
+        data_tests: [not_null]
+      - name: asset_class
+        description: "B3 asset classification."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["STOCK", "FII", "ETF", "BDR"]
+      - name: close_price
+        description: "Session closing price in BRL (strictly > 0)."
+        data_tests: [not_null]
+
+  - name: stg_cvm_statements
+    description: "Version-resolved CVM DFP/ITR statements pivoted to standalone quarterly and rolling LTM BRL metrics."
+    columns:
+      - name: cvm_code
+        description: "Official CVM issuer identifier."
+        data_tests: [not_null]
+      - name: reference_date
+        description: "Accounting period end date."
+        data_tests: [not_null]
+      - name: filing_type
+        description: "DFP (annual) or ITR (quarterly)."
+        data_tests: [not_null]
+
+  - name: stg_cvm_fii_monthly
+    description: "Version-resolved CVM FII monthly reports with NAV/share, vacancy rate, and trailing 12m distributions."
+    columns:
+      - name: cnpj
+        description: "FII CNPJ identifier."
+        data_tests: [not_null]
+      - name: reference_date
+        description: "Monthly report reference date."
+        data_tests: [not_null]
+
+  - name: stg_sec_edgar_fundamentals
+    description: "Public-domain SEC EDGAR 10-K/10-Q/20-F fundamentals mapped to US tickers and B3 BDRs."
+    columns:
+      - name: cik
+        description: "10-digit zero-padded SEC CIK."
+        data_tests: [not_null]
+      - name: us_ticker
+        description: "Primary US ticker symbol."
+        data_tests: [not_null]
+
+  - name: stg_crypto_daily
+    description: "Public crypto spot daily OHLCV candles converted to BRL using forward-filled BCB PTAX."
+    columns:
+      - name: trade_date
+        description: "UTC trading date."
+        data_tests: [not_null]
+      - name: symbol
+        description: "Normalized crypto ticker (e.g., BTC, ETH, SOL)."
+        data_tests: [not_null]
+
+  - name: stg_macro_daily
+    description: "Forward-filled daily Brazilian macro benchmarks (SELIC, CDI, IPCA, PTAX, Tesouro IPCA+, IBOV, IFIX)."
+    columns:
+      - name: ref_date
+        description: "Calendar benchmark date."
+        data_tests: [not_null, unique]

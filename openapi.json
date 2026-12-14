@@ -1,0 +1,5599 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SwanGo Local-First Financial Intelligence & B3 Market API",
+    "description": "100% free, zero-cloud, Apache-2.0 desktop orchestrator: embedded dbt-duckdb warehouse, SQLite WAL vault, two-lane Ollama + CLIP Vision OCR, Local Financial RAG, Numeric Critic, NL-to-Deterministic Graph Copilot, Can-I-Buy, DARF 6015 & stateless SHA-256 sharing.",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Readiness Check",
+        "operationId": "readiness_check_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Readiness Check Health Ready Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/pipeline-health": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Get Pipeline Health",
+        "description": "Return Glass-Box local dbt-duckdb quality test & source freshness telemetry.",
+        "operationId": "get_pipeline_health_v1_markets_pipeline_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataPipelineHealth"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/assets": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "List Assets",
+        "operationId": "list_assets_v1_markets_assets_get",
+        "parameters": [
+          {
+            "name": "tickers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tickers"
+            }
+          },
+          {
+            "name": "asset_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Asset Class"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 60,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/B3AssetSnapshot"
+                  },
+                  "title": "Response List Assets V1 Markets Assets Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/assets/{ticker}": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Get Asset",
+        "operationId": "get_asset_v1_markets_assets__ticker__get",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticker"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/B3AssetSnapshot"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/macro": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Get Macro",
+        "operationId": "get_macro_v1_markets_macro_get",
+        "parameters": [
+          {
+            "name": "live",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Live"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MacroBenchmarks"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/compare": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Compare B3 Assets",
+        "operationId": "compare_b3_assets_v1_markets_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetCompareRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetCompareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/etl/schedule": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Get Etl Schedule",
+        "operationId": "get_etl_schedule_v1_markets_etl_schedule_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Etl Schedule V1 Markets Etl Schedule Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Update Etl Schedule",
+        "operationId": "update_etl_schedule_v1_markets_etl_schedule_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EtlScheduleUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Update Etl Schedule V1 Markets Etl Schedule Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/reload/quick": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Reload Markets Quick",
+        "description": "Quick manual reload (3-8s): force-refresh BCB macro + watched/cached ticker quotes into SQLite WAL.",
+        "operationId": "reload_markets_quick_v1_markets_reload_quick_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuickReloadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Reload Markets Quick V1 Markets Reload Quick Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/etl/run": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Trigger Local Etl",
+        "description": "Run local zero-cloud Python EL -> dbt-duckdb build/test -> SQLite WAL hot-cache sync on demand.",
+        "operationId": "trigger_local_etl_v1_markets_etl_run_post",
+        "parameters": [
+          {
+            "name": "include_annual_filings",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Annual Filings"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EtlStreamRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Trigger Local Etl V1 Markets Etl Run Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/etl/stream": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Stream Local Etl",
+        "description": "SSE stream emitting real-time EL source, dbt-duckdb build/test, and SQLite sync progress.",
+        "operationId": "stream_local_etl_v1_markets_etl_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EtlStreamRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/warehouse/lineage": {
+      "get": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Get Warehouse Lineage",
+        "description": "Return embedded DuckDB Medallion schema, row counts, dbt test ledger, and starter queries.",
+        "operationId": "get_warehouse_lineage_v1_markets_warehouse_lineage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Warehouse Lineage V1 Markets Warehouse Lineage Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/warehouse/query": {
+      "post": {
+        "tags": [
+          "markets"
+        ],
+        "summary": "Query Warehouse Readonly",
+        "description": "Execute a strictly validated read-only DuckDB SQL query (`SELECT`/`WITH`/`DESCRIBE` only).",
+        "operationId": "query_warehouse_readonly_v1_markets_warehouse_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WarehouseSqlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Query Warehouse Readonly V1 Markets Warehouse Query Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ml/forecast": {
+      "post": {
+        "tags": [
+          "ml"
+        ],
+        "summary": "Ml Forecast",
+        "description": "Chronological walk-forward return forecast & EWMA volatility fan cone.",
+        "operationId": "ml_forecast_v1_ml_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ml Forecast V1 Ml Forecast Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ml/clusters": {
+      "post": {
+        "tags": [
+          "ml"
+        ],
+        "summary": "Ml Clusters",
+        "description": "Risk-return K-Means regime clustering + Silhouette sweep + 2D PCA projection.",
+        "operationId": "ml_clusters_v1_ml_clusters_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClusterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ml Clusters V1 Ml Clusters Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ml/anomalies": {
+      "post": {
+        "tags": [
+          "ml"
+        ],
+        "summary": "Ml Anomalies",
+        "description": "Isolation Forest + Robust MAD Z-Score anomaly detection for markets or cashflow.",
+        "operationId": "ml_anomalies_v1_ml_anomalies_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnomalyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ml Anomalies V1 Ml Anomalies Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ml/feature-importance": {
+      "post": {
+        "tags": [
+          "ml"
+        ],
+        "summary": "Ml Feature Importance",
+        "description": "RandomForest + Permutation Importance cross-sectional factor attribution.",
+        "operationId": "ml_feature_importance_v1_ml_feature_importance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeatureImportanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Ml Feature Importance V1 Ml Feature Importance Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/can-i-buy": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Can I Buy",
+        "operationId": "can_i_buy_v1_finances_can_i_buy_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanIBuyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CanIBuyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/darf": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Compute Darf",
+        "operationId": "compute_darf_v1_finances_darf_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DarfCalculationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DarfCalculationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/pre-trade-risk": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Pre Trade Risk",
+        "operationId": "pre_trade_risk_v1_finances_pre_trade_risk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreTradeRiskRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreTradeRiskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/pre-trade-tax": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Pre Trade Tax",
+        "operationId": "pre_trade_tax_v1_finances_pre_trade_tax_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreTradeTaxRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreTradeTaxResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/stress-test": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Stress Test",
+        "operationId": "stress_test_v1_finances_stress_test_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StressTestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StressTestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/decision-alpha": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Decision Alpha",
+        "operationId": "decision_alpha_v1_finances_decision_alpha_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionAlphaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionAlphaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/import/b3": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Import B3 File",
+        "operationId": "import_b3_file_v1_finances_import_b3_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_import_b3_file_v1_finances_import_b3_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/import/us-broker": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Import Us Broker Csv",
+        "operationId": "import_us_broker_csv_v1_finances_import_us_broker_post",
+        "parameters": [
+          {
+            "name": "ptax_usd_brl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0.0,
+              "default": 5.5,
+              "title": "Ptax Usd Brl"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_import_us_broker_csv_v1_finances_import_us_broker_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/import/statement": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Import Bank Statement",
+        "operationId": "import_bank_statement_v1_finances_import_statement_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_import_bank_statement_v1_finances_import_statement_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/import/nota-pdf": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Import Sinacor Pdf",
+        "operationId": "import_sinacor_pdf_v1_finances_import_nota_pdf_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_import_sinacor_pdf_v1_finances_import_nota_pdf_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/finances/pipeline-audit": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Audit Data Engineering Pipeline",
+        "operationId": "audit_data_engineering_pipeline_v1_finances_pipeline_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DataEngineeringPipelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataEngineeringPipelineResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/research/analyze": {
+      "post": {
+        "tags": [
+          "research"
+        ],
+        "summary": "Analyze Ticker Stream",
+        "operationId": "analyze_ticker_stream_v1_research_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeStreamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/models": {
+      "get": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "List Local Ai Models",
+        "description": "Report installed host Ollama models (zero unsolicited pulls) and NVIDIA GPU VRAM.",
+        "operationId": "list_local_ai_models_v1_ai_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Local Ai Models V1 Ai Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/rag/query": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Query Financial Rag",
+        "description": "Zero-dependency BM25 + 3-gram (+ optional Ollama /api/embed) financial retrieval with verifiable citations.",
+        "operationId": "query_financial_rag_v1_ai_rag_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RagQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Query Financial Rag V1 Ai Rag Query Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/copilot": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Financial Copilot",
+        "description": "Local grounded CFO Copilot: Local RAG + Ollama fast lane + Numeric Grounding & CVM Res. 20 Critic.",
+        "operationId": "financial_copilot_v1_ai_copilot_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopilotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Financial Copilot V1 Ai Copilot Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/simulate-nl": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Simulate Natural Language",
+        "description": "Upgrade 2: Translate natural-language What-If prompts into exact deterministic simulations + chart series.",
+        "operationId": "simulate_natural_language_v1_ai_simulate_nl_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NlSimulationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Simulate Natural Language V1 Ai Simulate Nl Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/nl-to-sql": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Natural Language To Duckdb Sql",
+        "description": "Translate a natural-language data engineering question into validated read-only DuckDB SQL and optionally run it.",
+        "operationId": "natural_language_to_duckdb_sql_v1_ai_nl_to_sql_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NlToSqlRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Natural Language To Duckdb Sql V1 Ai Nl To Sql Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/explain-chart": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Explain Chart With Llm",
+        "description": "Explain any Dashboard / ML chart via Ollama with Numeric Critic verification + deterministic baseline.",
+        "operationId": "explain_chart_with_llm_v1_ai_explain_chart_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainChartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Explain Chart With Llm V1 Ai Explain Chart Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ai/vision-ocr": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Vision Ocr Document",
+        "description": "Upgrade 4: Local CLIP Vision OCR for receipts, credit card bills, and scanned SINACOR brokerage notes.",
+        "operationId": "vision_ocr_document_v1_ai_vision_ocr_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_vision_ocr_document_v1_ai_vision_ocr_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Vision Ocr Document V1 Ai Vision Ocr Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/snapshots": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Create Snapshot",
+        "operationId": "create_snapshot_v1_sharing_snapshots_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Create Snapshot V1 Sharing Snapshots Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/fragment/encode": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Encode Fragment",
+        "operationId": "encode_fragment_v1_sharing_fragment_encode_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackageExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Encode Fragment V1 Sharing Fragment Encode Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/fragment/decode": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Decode Fragment",
+        "operationId": "decode_fragment_v1_sharing_fragment_decode_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FragmentDecodeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Decode Fragment V1 Sharing Fragment Decode Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/verify/action": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Sign Verification Action",
+        "operationId": "sign_verification_action_v1_sharing_verify_action_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationActionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Sign Verification Action V1 Sharing Verify Action Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/package/export": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Export Package",
+        "operationId": "export_package_v1_sharing_package_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackageExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SwanGoPackageV1"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/snapshots/review": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Sign Snapshot Review",
+        "operationId": "sign_snapshot_review_v1_sharing_snapshots_review_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotReviewIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Sign Snapshot Review V1 Sharing Snapshots Review Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sharing/package/verify": {
+      "post": {
+        "tags": [
+          "sharing"
+        ],
+        "summary": "Verify Package",
+        "operationId": "verify_package_v1_sharing_package_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwanGoPackageV1"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Verify Package V1 Sharing Package Verify Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspace": {
+      "get": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Get Local Workspace",
+        "operationId": "get_local_workspace_v1_workspace_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "Workspace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Local Workspace V1 Workspace Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Save Local Workspace",
+        "operationId": "save_local_workspace_v1_workspace_put",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceSaveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Save Local Workspace V1 Workspace Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspace/verification-events": {
+      "get": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "List Verification Events",
+        "operationId": "list_verification_events_v1_workspace_verification_events_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "default",
+              "title": "Workspace Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response List Verification Events V1 Workspace Verification Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Append Verification Event",
+        "description": "Append an immutable chained SHA-256 event into the local SQLite WAL audit trail.",
+        "operationId": "append_verification_event_v1_workspace_verification_events_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationEventAppendRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Append Verification Event V1 Workspace Verification Events Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/backup/export": {
+      "post": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Export Encrypted Backup",
+        "description": "Export the local workspace + immutable verification chain as a PBKDF2-Fernet encrypted backup.",
+        "operationId": "export_encrypted_backup_v1_backup_export_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackupExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Export Encrypted Backup V1 Backup Export Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/backup/import": {
+      "post": {
+        "tags": [
+          "workspace"
+        ],
+        "summary": "Import Encrypted Backup",
+        "description": "Decrypt and restore a passphrase-protected SwanGo PBKDF2-Fernet workspace backup.",
+        "operationId": "import_encrypted_backup_v1_backup_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BackupImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Import Encrypted Backup V1 Backup Import Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyzeStreamRequest": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/B3AssetSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "macro": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroBenchmarks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "pt",
+              "en"
+            ],
+            "title": "Language",
+            "default": "pt"
+          },
+          "custom_instruction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Instruction"
+          },
+          "workspace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Id"
+          },
+          "force_refresh": {
+            "type": "boolean",
+            "title": "Force Refresh",
+            "default": false
+          },
+          "model_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Override"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker"
+        ],
+        "title": "AnalyzeStreamRequest"
+      },
+      "AnomalyRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "market",
+              "cashflow"
+            ],
+            "title": "Mode",
+            "default": "market"
+          },
+          "ticker": {
+            "type": "string",
+            "title": "Ticker",
+            "default": "PETR4"
+          },
+          "price_history": {
+            "items": {
+              "$ref": "#/components/schemas/PriceHistoryPointIn"
+            },
+            "type": "array",
+            "title": "Price History"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/CashflowEntryIn"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "contamination": {
+            "type": "number",
+            "maximum": 0.25,
+            "minimum": 0.03,
+            "title": "Contamination",
+            "default": 0.08
+          },
+          "privacy_veil": {
+            "type": "boolean",
+            "title": "Privacy Veil",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "AnomalyRequest"
+      },
+      "AssetCompareRequest": {
+        "properties": {
+          "tickers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Tickers"
+          },
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/B3AssetSnapshot"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "macro": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroBenchmarks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "AssetCompareRequest"
+      },
+      "AssetCompareResponse": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/B3AssetSnapshot"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/NormalizedAssetSeries"
+            },
+            "type": "array",
+            "title": "Series"
+          },
+          "macro": {
+            "$ref": "#/components/schemas/MacroBenchmarks"
+          },
+          "best_quality_ticker": {
+            "type": "string",
+            "title": "Best Quality Ticker"
+          },
+          "best_income_ticker": {
+            "type": "string",
+            "title": "Best Income Ticker"
+          },
+          "best_valuation_ticker": {
+            "type": "string",
+            "title": "Best Valuation Ticker"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assets",
+          "series",
+          "macro",
+          "best_quality_ticker",
+          "best_income_ticker",
+          "best_valuation_ticker"
+        ],
+        "title": "AssetCompareResponse"
+      },
+      "AssetMultiples": {
+        "properties": {
+          "p_l": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P L"
+          },
+          "p_vp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Vp"
+          },
+          "ev_ebitda": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ev Ebitda"
+          },
+          "dy_12m_pct": {
+            "type": "number",
+            "title": "Dy 12M Pct",
+            "default": 0.0
+          },
+          "roe_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roe Pct"
+          },
+          "net_margin_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Margin Pct"
+          },
+          "net_debt_to_ebitda": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Debt To Ebitda"
+          },
+          "yoy_revenue_growth_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Yoy Revenue Growth Pct"
+          },
+          "vacancy_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vacancy Rate Pct"
+          },
+          "monthly_dividend_per_share_brl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Monthly Dividend Per Share Brl"
+          }
+        },
+        "type": "object",
+        "title": "AssetMultiples"
+      },
+      "AssetRiskMetrics": {
+        "properties": {
+          "annualized_volatility_pct": {
+            "type": "number",
+            "title": "Annualized Volatility Pct",
+            "default": 0.0
+          },
+          "max_drawdown_pct": {
+            "type": "number",
+            "title": "Max Drawdown Pct",
+            "default": 0.0
+          },
+          "sharpe_vs_cdi": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe Vs Cdi"
+          },
+          "beta_vs_ibov": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta Vs Ibov"
+          },
+          "var_95_daily_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Var 95 Daily Pct"
+          },
+          "trading_days_obs": {
+            "type": "integer",
+            "title": "Trading Days Obs",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "AssetRiskMetrics"
+      },
+      "B3AssetSnapshot": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "sector": {
+            "type": "string",
+            "title": "Sector"
+          },
+          "subsector": {
+            "type": "string",
+            "title": "Subsector",
+            "default": ""
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "cvm_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cvm Code"
+          },
+          "cnpj": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cnpj"
+          },
+          "sec_cik": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sec Cik"
+          },
+          "close_price_brl": {
+            "type": "number",
+            "title": "Close Price Brl"
+          },
+          "price_change_1d_pct": {
+            "type": "number",
+            "title": "Price Change 1D Pct",
+            "default": 0.0
+          },
+          "price_change_12m_pct": {
+            "type": "number",
+            "title": "Price Change 12M Pct",
+            "default": 0.0
+          },
+          "price_history_12m": {
+            "items": {
+              "$ref": "#/components/schemas/PricePoint"
+            },
+            "type": "array",
+            "title": "Price History 12M"
+          },
+          "fundamentals_4q": {
+            "items": {
+              "$ref": "#/components/schemas/QuarterlyFundamental"
+            },
+            "type": "array",
+            "title": "Fundamentals 4Q"
+          },
+          "multiples": {
+            "$ref": "#/components/schemas/AssetMultiples"
+          },
+          "risk_metrics": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssetRiskMetrics"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sector_percentiles": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SectorPercentiles"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "correlations": {
+            "items": {
+              "$ref": "#/components/schemas/PeerCorrelation"
+            },
+            "type": "array",
+            "title": "Correlations"
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DataProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deterministic_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Deterministic Score"
+          },
+          "last_cvm_filing_version": {
+            "type": "string",
+            "title": "Last Cvm Filing Version",
+            "default": ""
+          },
+          "data_source": {
+            "type": "string",
+            "enum": [
+              "dbt_gold_cache",
+              "b3_cotahist",
+              "cvm_open_data",
+              "crypto_public_feed",
+              "sec_edgar",
+              "market_feed",
+              "user_uploaded"
+            ],
+            "title": "Data Source",
+            "default": "market_feed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "company_name",
+          "sector",
+          "asset_class",
+          "close_price_brl",
+          "multiples",
+          "deterministic_score"
+        ],
+        "title": "B3AssetSnapshot"
+      },
+      "BackupExportRequest": {
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "default"
+          },
+          "passphrase": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 8,
+            "title": "Passphrase"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passphrase"
+        ],
+        "title": "BackupExportRequest"
+      },
+      "BackupImportRequest": {
+        "properties": {
+          "envelope": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Envelope"
+          },
+          "passphrase": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Passphrase"
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "envelope",
+          "passphrase"
+        ],
+        "title": "BackupImportRequest"
+      },
+      "Body_import_b3_file_v1_finances_import_b3_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_import_b3_file_v1_finances_import_b3_post"
+      },
+      "Body_import_bank_statement_v1_finances_import_statement_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_import_bank_statement_v1_finances_import_statement_post"
+      },
+      "Body_import_sinacor_pdf_v1_finances_import_nota_pdf_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_import_sinacor_pdf_v1_finances_import_nota_pdf_post"
+      },
+      "Body_import_us_broker_csv_v1_finances_import_us_broker_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_import_us_broker_csv_v1_finances_import_us_broker_post"
+      },
+      "Body_vision_ocr_document_v1_ai_vision_ocr_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "document_kind": {
+            "type": "string",
+            "enum": [
+              "receipt",
+              "sinacor"
+            ],
+            "title": "Document Kind",
+            "default": "receipt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_vision_ocr_document_v1_ai_vision_ocr_post"
+      },
+      "CanIBuyRequest": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker",
+            "default": ""
+          },
+          "purchase_type": {
+            "type": "string",
+            "enum": [
+              "consumer_good",
+              "service_contract",
+              "vehicle_property",
+              "b3_asset",
+              "crypto",
+              "us_stock"
+            ],
+            "title": "Purchase Type",
+            "default": "b3_asset"
+          },
+          "item_name": {
+            "type": "string",
+            "title": "Item Name",
+            "default": ""
+          },
+          "payment_method": {
+            "type": "string",
+            "enum": [
+              "cash_pix",
+              "credit_installments"
+            ],
+            "title": "Payment Method",
+            "default": "cash_pix"
+          },
+          "installments_count": {
+            "type": "integer",
+            "maximum": 24.0,
+            "minimum": 1.0,
+            "title": "Installments Count",
+            "default": 1
+          },
+          "cash_discount_pct": {
+            "type": "number",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Cash Discount Pct",
+            "default": 0.0
+          },
+          "credit_interest_monthly_pct": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Credit Interest Monthly Pct",
+            "default": 0.0
+          },
+          "proposed_amount_brl": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Proposed Amount Brl"
+          },
+          "cashflow": {
+            "$ref": "#/components/schemas/CashflowSummary"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioHolding"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "target_allocation_pct": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Target Allocation Pct"
+          },
+          "risk_profile": {
+            "type": "string",
+            "enum": [
+              "conservative",
+              "moderate",
+              "aggressive"
+            ],
+            "title": "Risk Profile",
+            "default": "moderate"
+          },
+          "asset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/B3AssetSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cdi_annual_pct": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cdi Annual Pct"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposed_amount_brl",
+          "cashflow"
+        ],
+        "title": "CanIBuyRequest"
+      },
+      "CanIBuyResponse": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "purchase_type": {
+            "type": "string",
+            "enum": [
+              "consumer_good",
+              "service_contract",
+              "vehicle_property",
+              "b3_asset",
+              "crypto",
+              "us_stock"
+            ],
+            "title": "Purchase Type",
+            "default": "b3_asset"
+          },
+          "item_name": {
+            "type": "string",
+            "title": "Item Name",
+            "default": ""
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "unit_price_brl": {
+            "type": "number",
+            "title": "Unit Price Brl"
+          },
+          "estimated_shares": {
+            "type": "number",
+            "title": "Estimated Shares"
+          },
+          "proposed_amount_brl": {
+            "type": "number",
+            "title": "Proposed Amount Brl"
+          },
+          "affordability_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Affordability Score"
+          },
+          "asset_quality_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Asset Quality Score"
+          },
+          "portfolio_fit_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Portfolio Fit Score"
+          },
+          "total_buy_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Total Buy Score"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "STRONG_BUY_FIT",
+              "CAUTIOUS_FIT",
+              "HOLD_BUDGET_CONSTRAINED",
+              "AVOID_RISK_MISMATCH"
+            ],
+            "title": "Verdict"
+          },
+          "verdict_headline": {
+            "type": "string",
+            "title": "Verdict Headline"
+          },
+          "finance_traffic_light": {
+            "type": "string",
+            "enum": [
+              "GREEN",
+              "YELLOW",
+              "RED"
+            ],
+            "title": "Finance Traffic Light",
+            "default": "GREEN"
+          },
+          "available_cash_after_brl": {
+            "type": "number",
+            "title": "Available Cash After Brl",
+            "default": 0.0
+          },
+          "available_credit_after_brl": {
+            "type": "number",
+            "title": "Available Credit After Brl",
+            "default": 0.0
+          },
+          "credit_utilization_after_pct": {
+            "type": "number",
+            "title": "Credit Utilization After Pct",
+            "default": 0.0
+          },
+          "income_commitment_after_pct": {
+            "type": "number",
+            "title": "Income Commitment After Pct",
+            "default": 0.0
+          },
+          "monthly_installment_brl": {
+            "type": "number",
+            "title": "Monthly Installment Brl",
+            "default": 0.0
+          },
+          "payment_math": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PaymentMathSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analysis_only_notice": {
+            "type": "string",
+            "title": "Analysis Only Notice",
+            "default": "Plataforma 100% anal\u00edtica e de engenharia de dados \u2014 sem integra\u00e7\u00e3o externa para compra ou execu\u00e7\u00e3o de ordens."
+          },
+          "checklist": {
+            "items": {
+              "$ref": "#/components/schemas/ChecklistItem"
+            },
+            "type": "array",
+            "title": "Checklist"
+          },
+          "pre_trade_allocation_pct": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Pre Trade Allocation Pct"
+          },
+          "post_trade_allocation_pct": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Post Trade Allocation Pct"
+          },
+          "projected_annual_dividend_brl": {
+            "type": "number",
+            "title": "Projected Annual Dividend Brl"
+          },
+          "projected_monthly_dividend_brl": {
+            "type": "number",
+            "title": "Projected Monthly Dividend Brl"
+          },
+          "emergency_months_after_trade": {
+            "type": "number",
+            "title": "Emergency Months After Trade"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "unit_price_brl",
+          "estimated_shares",
+          "proposed_amount_brl",
+          "affordability_score",
+          "asset_quality_score",
+          "portfolio_fit_score",
+          "total_buy_score",
+          "verdict",
+          "verdict_headline",
+          "checklist",
+          "pre_trade_allocation_pct",
+          "post_trade_allocation_pct",
+          "projected_annual_dividend_brl",
+          "projected_monthly_dividend_brl",
+          "emergency_months_after_trade"
+        ],
+        "title": "CanIBuyResponse"
+      },
+      "CashflowEntryIn": {
+        "properties": {
+          "entry_type": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense"
+            ],
+            "title": "Entry Type"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "default": "Geral"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "amount_brl": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Amount Brl"
+          },
+          "is_essential": {
+            "type": "boolean",
+            "title": "Is Essential",
+            "default": true
+          },
+          "competence_month": {
+            "type": "string",
+            "title": "Competence Month"
+          },
+          "occurred_on": {
+            "type": "string",
+            "title": "Occurred On"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type",
+            "default": "manual"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entry_type",
+          "description",
+          "amount_brl"
+        ],
+        "title": "CashflowEntryIn"
+      },
+      "CashflowSummary": {
+        "properties": {
+          "monthly_income_brl": {
+            "type": "number",
+            "title": "Monthly Income Brl"
+          },
+          "monthly_essential_expenses_brl": {
+            "type": "number",
+            "title": "Monthly Essential Expenses Brl"
+          },
+          "monthly_lifestyle_expenses_brl": {
+            "type": "number",
+            "title": "Monthly Lifestyle Expenses Brl"
+          },
+          "monthly_investable_surplus_brl": {
+            "type": "number",
+            "title": "Monthly Investable Surplus Brl"
+          },
+          "liquid_emergency_reserve_brl": {
+            "type": "number",
+            "title": "Liquid Emergency Reserve Brl"
+          },
+          "emergency_fund_target_months": {
+            "type": "number",
+            "title": "Emergency Fund Target Months",
+            "default": 6.0
+          },
+          "has_revolving_debt": {
+            "type": "boolean",
+            "title": "Has Revolving Debt",
+            "default": false
+          },
+          "available_checking_cash_brl": {
+            "type": "number",
+            "title": "Available Checking Cash Brl",
+            "default": 0.0
+          },
+          "credit_card_limit_brl": {
+            "type": "number",
+            "title": "Credit Card Limit Brl",
+            "default": 0.0
+          },
+          "credit_card_used_brl": {
+            "type": "number",
+            "title": "Credit Card Used Brl",
+            "default": 0.0
+          },
+          "monthly_existing_installments_brl": {
+            "type": "number",
+            "title": "Monthly Existing Installments Brl",
+            "default": 0.0
+          },
+          "finance_health_status": {
+            "type": "string",
+            "enum": [
+              "GREEN",
+              "YELLOW",
+              "RED"
+            ],
+            "title": "Finance Health Status",
+            "default": "GREEN"
+          }
+        },
+        "type": "object",
+        "required": [
+          "monthly_income_brl",
+          "monthly_essential_expenses_brl",
+          "monthly_lifestyle_expenses_brl",
+          "monthly_investable_surplus_brl",
+          "liquid_emergency_reserve_brl"
+        ],
+        "title": "CashflowSummary"
+      },
+      "ChecklistItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "impact_points": {
+            "type": "integer",
+            "title": "Impact Points"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "passed",
+          "impact_points",
+          "detail"
+        ],
+        "title": "ChecklistItem"
+      },
+      "ClusterRequest": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/B3AssetSnapshot"
+            },
+            "type": "array",
+            "title": "Assets"
+          },
+          "k_override": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 6.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "K Override"
+          }
+        },
+        "type": "object",
+        "title": "ClusterRequest"
+      },
+      "CopilotChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "CopilotChatMessage"
+      },
+      "CopilotRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "pt",
+              "en"
+            ],
+            "title": "Language",
+            "default": "pt"
+          },
+          "privacy_veil": {
+            "type": "boolean",
+            "title": "Privacy Veil",
+            "default": false
+          },
+          "model_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Override"
+          },
+          "cashflow": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CashflowSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioHolding"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "macro": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroBenchmarks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workspace_state": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace State"
+          },
+          "extra_documents": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra Documents"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/CopilotChatMessage"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "CopilotRequest"
+      },
+      "CorrelationAlert": {
+        "properties": {
+          "existing_ticker": {
+            "type": "string",
+            "title": "Existing Ticker"
+          },
+          "correlation": {
+            "type": "number",
+            "title": "Correlation"
+          },
+          "existing_weight_pct": {
+            "type": "number",
+            "title": "Existing Weight Pct"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MODERATE",
+              "HIGH"
+            ],
+            "title": "Severity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "existing_ticker",
+          "correlation",
+          "existing_weight_pct",
+          "severity"
+        ],
+        "title": "CorrelationAlert"
+      },
+      "DarfCalculationRequest": {
+        "properties": {
+          "competence_month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "title": "Competence Month"
+          },
+          "trades": {
+            "items": {
+              "$ref": "#/components/schemas/TradeRecordIn"
+            },
+            "type": "array",
+            "title": "Trades"
+          },
+          "prior_loss_swing_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prior Loss Swing Brl",
+            "default": 0.0
+          },
+          "prior_loss_day_trade_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prior Loss Day Trade Brl",
+            "default": 0.0
+          },
+          "prior_loss_fii_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prior Loss Fii Brl",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "competence_month",
+          "trades"
+        ],
+        "title": "DarfCalculationRequest"
+      },
+      "DarfCalculationResponse": {
+        "properties": {
+          "competence_month": {
+            "type": "string",
+            "title": "Competence Month"
+          },
+          "gross_stock_swing_sales_brl": {
+            "type": "number",
+            "title": "Gross Stock Swing Sales Brl"
+          },
+          "swing_stock_exempt_20k": {
+            "type": "boolean",
+            "title": "Swing Stock Exempt 20K"
+          },
+          "swing_stock_pnl_brl": {
+            "type": "number",
+            "title": "Swing Stock Pnl Brl"
+          },
+          "day_trade_pnl_brl": {
+            "type": "number",
+            "title": "Day Trade Pnl Brl"
+          },
+          "fii_pnl_brl": {
+            "type": "number",
+            "title": "Fii Pnl Brl"
+          },
+          "etf_bdr_pnl_brl": {
+            "type": "number",
+            "title": "Etf Bdr Pnl Brl"
+          },
+          "irrf_withheld_brl": {
+            "type": "number",
+            "title": "Irrf Withheld Brl"
+          },
+          "tax_due_swing_brl": {
+            "type": "number",
+            "title": "Tax Due Swing Brl"
+          },
+          "tax_due_day_trade_brl": {
+            "type": "number",
+            "title": "Tax Due Day Trade Brl"
+          },
+          "tax_due_fii_brl": {
+            "type": "number",
+            "title": "Tax Due Fii Brl"
+          },
+          "total_darf_due_brl": {
+            "type": "number",
+            "title": "Total Darf Due Brl"
+          },
+          "darf_code": {
+            "type": "string",
+            "title": "Darf Code",
+            "default": "6015"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "exempt",
+              "pending",
+              "loss_carryforward"
+            ],
+            "title": "Status"
+          },
+          "remaining_loss_swing_brl": {
+            "type": "number",
+            "title": "Remaining Loss Swing Brl"
+          },
+          "remaining_loss_day_trade_brl": {
+            "type": "number",
+            "title": "Remaining Loss Day Trade Brl"
+          },
+          "remaining_loss_fii_brl": {
+            "type": "number",
+            "title": "Remaining Loss Fii Brl"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "competence_month",
+          "gross_stock_swing_sales_brl",
+          "swing_stock_exempt_20k",
+          "swing_stock_pnl_brl",
+          "day_trade_pnl_brl",
+          "fii_pnl_brl",
+          "etf_bdr_pnl_brl",
+          "irrf_withheld_brl",
+          "tax_due_swing_brl",
+          "tax_due_day_trade_brl",
+          "tax_due_fii_brl",
+          "total_darf_due_brl",
+          "status",
+          "remaining_loss_swing_brl",
+          "remaining_loss_day_trade_brl",
+          "remaining_loss_fii_brl",
+          "notes"
+        ],
+        "title": "DarfCalculationResponse"
+      },
+      "DataEngineeringPipelineRequest": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/CashflowEntryIn"
+            },
+            "type": "array",
+            "title": "Entries"
+          },
+          "cashflow": {
+            "$ref": "#/components/schemas/CashflowSummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "entries",
+          "cashflow"
+        ],
+        "title": "DataEngineeringPipelineRequest"
+      },
+      "DataEngineeringPipelineResponse": {
+        "properties": {
+          "bronze": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Bronze"
+          },
+          "silver": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Silver"
+          },
+          "gold": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Gold"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bronze",
+          "silver",
+          "gold"
+        ],
+        "title": "DataEngineeringPipelineResponse"
+      },
+      "DataPipelineHealth": {
+        "properties": {
+          "pipeline_id": {
+            "type": "string",
+            "title": "Pipeline Id",
+            "default": "swango_nightly_dbt"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "degraded",
+              "uninitialized"
+            ],
+            "title": "Status",
+            "default": "uninitialized"
+          },
+          "tests_passed": {
+            "type": "integer",
+            "title": "Tests Passed",
+            "default": 0
+          },
+          "tests_failed": {
+            "type": "integer",
+            "title": "Tests Failed",
+            "default": 0
+          },
+          "freshness": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Freshness"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "DataPipelineHealth"
+      },
+      "DataProvenance": {
+        "properties": {
+          "data_source": {
+            "type": "string",
+            "title": "Data Source",
+            "default": "market_feed"
+          },
+          "last_filing_version": {
+            "type": "string",
+            "title": "Last Filing Version",
+            "default": ""
+          },
+          "price_as_of_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price As Of Date"
+          },
+          "fundamentals_as_of_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fundamentals As Of Date"
+          },
+          "transform_engine": {
+            "type": "string",
+            "title": "Transform Engine",
+            "default": "deterministic"
+          },
+          "sla_status": {
+            "type": "string",
+            "enum": [
+              "FRESH",
+              "STALE",
+              "LIVE_FALLBACK",
+              "USER_UPLOADED"
+            ],
+            "title": "Sla Status",
+            "default": "LIVE_FALLBACK"
+          }
+        },
+        "type": "object",
+        "title": "DataProvenance"
+      },
+      "DcaComparison": {
+        "properties": {
+          "lump_sum_amount_brl": {
+            "type": "number",
+            "title": "Lump Sum Amount Brl"
+          },
+          "dca_months": {
+            "type": "integer",
+            "title": "Dca Months"
+          },
+          "monthly_tranche_brl": {
+            "type": "number",
+            "title": "Monthly Tranche Brl"
+          },
+          "cdi_yield_earned_while_waiting_brl": {
+            "type": "number",
+            "title": "Cdi Yield Earned While Waiting Brl"
+          },
+          "peak_cash_preserved_brl": {
+            "type": "number",
+            "title": "Peak Cash Preserved Brl"
+          },
+          "recommended_mode": {
+            "type": "string",
+            "enum": [
+              "LUMP_SUM",
+              "DCA_TRANCHES"
+            ],
+            "title": "Recommended Mode"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lump_sum_amount_brl",
+          "dca_months",
+          "monthly_tranche_brl",
+          "cdi_yield_earned_while_waiting_brl",
+          "peak_cash_preserved_brl",
+          "recommended_mode",
+          "rationale"
+        ],
+        "title": "DcaComparison"
+      },
+      "DecisionAlphaItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "action_taken": {
+            "type": "string",
+            "enum": [
+              "TAKEN",
+              "WAITED",
+              "SKIPPED"
+            ],
+            "title": "Action Taken"
+          },
+          "reference_price_brl": {
+            "type": "number",
+            "title": "Reference Price Brl"
+          },
+          "current_price_brl": {
+            "type": "number",
+            "title": "Current Price Brl"
+          },
+          "price_change_pct": {
+            "type": "number",
+            "title": "Price Change Pct"
+          },
+          "effective_alpha_pct": {
+            "type": "number",
+            "title": "Effective Alpha Pct"
+          },
+          "effective_alpha_brl": {
+            "type": "number",
+            "title": "Effective Alpha Brl"
+          },
+          "decision_was_good": {
+            "type": "boolean",
+            "title": "Decision Was Good"
+          },
+          "aligned_with_review": {
+            "type": "boolean",
+            "title": "Aligned With Review"
+          },
+          "reviewer_consensus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "APPROVE",
+                  "CAUTION",
+                  "REJECT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Consensus"
+          },
+          "decided_at": {
+            "type": "string",
+            "title": "Decided At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "ticker",
+          "action_taken",
+          "reference_price_brl",
+          "current_price_brl",
+          "price_change_pct",
+          "effective_alpha_pct",
+          "effective_alpha_brl",
+          "decision_was_good",
+          "aligned_with_review",
+          "decided_at"
+        ],
+        "title": "DecisionAlphaItem"
+      },
+      "DecisionAlphaRequest": {
+        "properties": {
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionOutcomeRecordIn"
+            },
+            "type": "array",
+            "title": "Outcomes"
+          },
+          "current_prices": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Current Prices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "outcomes",
+          "current_prices"
+        ],
+        "title": "DecisionAlphaRequest"
+      },
+      "DecisionAlphaResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionAlphaItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total_tracked": {
+            "type": "integer",
+            "title": "Total Tracked"
+          },
+          "owner_hit_rate_pct": {
+            "type": "number",
+            "title": "Owner Hit Rate Pct"
+          },
+          "reviewer_hit_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Hit Rate Pct"
+          },
+          "taken_avg_return_pct": {
+            "type": "number",
+            "title": "Taken Avg Return Pct"
+          },
+          "skipped_avoided_loss_brl": {
+            "type": "number",
+            "title": "Skipped Avoided Loss Brl"
+          },
+          "cumulative_alpha_brl": {
+            "type": "number",
+            "title": "Cumulative Alpha Brl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total_tracked",
+          "owner_hit_rate_pct",
+          "taken_avg_return_pct",
+          "skipped_avoided_loss_brl",
+          "cumulative_alpha_brl"
+        ],
+        "title": "DecisionAlphaResponse"
+      },
+      "DecisionOutcomeRecordIn": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "action_taken": {
+            "type": "string",
+            "enum": [
+              "TAKEN",
+              "WAITED",
+              "SKIPPED"
+            ],
+            "title": "Action Taken"
+          },
+          "reference_price_brl": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Reference Price Brl"
+          },
+          "reference_amount_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Reference Amount Brl"
+          },
+          "decided_at": {
+            "type": "string",
+            "title": "Decided At"
+          },
+          "aligned_with_review": {
+            "type": "boolean",
+            "title": "Aligned With Review",
+            "default": true
+          },
+          "reviewer_consensus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "APPROVE",
+                  "CAUTION",
+                  "REJECT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer Consensus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "ticker",
+          "action_taken",
+          "reference_price_brl",
+          "reference_amount_brl",
+          "decided_at"
+        ],
+        "title": "DecisionOutcomeRecordIn"
+      },
+      "EtlScheduleUpdate": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": false
+          },
+          "hour": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Hour",
+            "default": 22
+          },
+          "minute": {
+            "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
+            "title": "Minute",
+            "default": 30
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone",
+            "default": "America/Sao_Paulo"
+          }
+        },
+        "type": "object",
+        "title": "EtlScheduleUpdate"
+      },
+      "EtlStreamRequest": {
+        "properties": {
+          "sources": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sources"
+          },
+          "run_dbt": {
+            "type": "boolean",
+            "title": "Run Dbt",
+            "default": true
+          },
+          "full_refresh": {
+            "type": "boolean",
+            "title": "Full Refresh",
+            "default": false
+          },
+          "include_annual_filings": {
+            "type": "boolean",
+            "title": "Include Annual Filings",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "EtlStreamRequest"
+      },
+      "ExplainChartRequest": {
+        "properties": {
+          "chart_type": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Chart Type"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Title"
+          },
+          "data_summary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data Summary"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "pt",
+              "en"
+            ],
+            "title": "Language",
+            "default": "pt"
+          },
+          "privacy_veil": {
+            "type": "boolean",
+            "title": "Privacy Veil",
+            "default": false
+          },
+          "model_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Override"
+          },
+          "include_deterministic_baseline": {
+            "type": "boolean",
+            "title": "Include Deterministic Baseline",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "chart_type",
+          "title"
+        ],
+        "title": "ExplainChartRequest"
+      },
+      "FeatureImportanceRequest": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/B3AssetSnapshot"
+            },
+            "type": "array",
+            "title": "Assets"
+          }
+        },
+        "type": "object",
+        "title": "FeatureImportanceRequest"
+      },
+      "ForecastRequest": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "maxLength": 24,
+            "minLength": 1,
+            "title": "Ticker"
+          },
+          "horizon_days": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 5.0,
+            "title": "Horizon Days",
+            "default": 20
+          },
+          "price_history": {
+            "items": {
+              "$ref": "#/components/schemas/PriceHistoryPointIn"
+            },
+            "type": "array",
+            "title": "Price History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker"
+        ],
+        "title": "ForecastRequest"
+      },
+      "FragmentDecodeRequest": {
+        "properties": {
+          "fragment": {
+            "type": "string",
+            "title": "Fragment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fragment"
+        ],
+        "title": "FragmentDecodeRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MacroBenchmarks": {
+        "properties": {
+          "selic_annual_pct": {
+            "type": "number",
+            "title": "Selic Annual Pct",
+            "default": 0.0
+          },
+          "cdi_annual_pct": {
+            "type": "number",
+            "title": "Cdi Annual Pct",
+            "default": 0.0
+          },
+          "ipca_12m_pct": {
+            "type": "number",
+            "title": "Ipca 12M Pct",
+            "default": 0.0
+          },
+          "ptax_usd_brl": {
+            "type": "number",
+            "title": "Ptax Usd Brl",
+            "default": 0.0
+          },
+          "tesouro_ipca_2035_real_pct": {
+            "type": "number",
+            "title": "Tesouro Ipca 2035 Real Pct",
+            "default": 0.0
+          },
+          "ibov_12m_change_pct": {
+            "type": "number",
+            "title": "Ibov 12M Change Pct",
+            "default": 0.0
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "dbt_gold_cache",
+              "bcb_sgs_live",
+              "unavailable"
+            ],
+            "title": "Source",
+            "default": "unavailable"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "MacroBenchmarks"
+      },
+      "NlSimulationRequest": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 3,
+            "title": "Prompt"
+          },
+          "cashflow": {
+            "$ref": "#/components/schemas/CashflowSummary"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioHolding"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "macro": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MacroBenchmarks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "pt",
+              "en"
+            ],
+            "title": "Language",
+            "default": "pt"
+          },
+          "privacy_veil": {
+            "type": "boolean",
+            "title": "Privacy Veil",
+            "default": false
+          },
+          "model_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Override"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt",
+          "cashflow"
+        ],
+        "title": "NlSimulationRequest"
+      },
+      "NlToSqlRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 3,
+            "title": "Question"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "pt",
+              "en"
+            ],
+            "title": "Language",
+            "default": "pt"
+          },
+          "execute": {
+            "type": "boolean",
+            "title": "Execute",
+            "default": true
+          },
+          "model_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Override"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "NlToSqlRequest"
+      },
+      "NormalizedAssetSeries": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "normalized_100": {
+            "items": {
+              "$ref": "#/components/schemas/PricePoint"
+            },
+            "type": "array",
+            "title": "Normalized 100"
+          },
+          "total_return_12m_pct": {
+            "type": "number",
+            "title": "Total Return 12M Pct"
+          },
+          "annualized_volatility_pct": {
+            "type": "number",
+            "title": "Annualized Volatility Pct"
+          },
+          "max_drawdown_pct": {
+            "type": "number",
+            "title": "Max Drawdown Pct"
+          },
+          "radar_scores": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Radar Scores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "normalized_100",
+          "total_return_12m_pct",
+          "annualized_volatility_pct",
+          "max_drawdown_pct",
+          "radar_scores"
+        ],
+        "title": "NormalizedAssetSeries"
+      },
+      "PackageExportRequest": {
+        "properties": {
+          "workspace_name": {
+            "type": "string",
+            "title": "Workspace Name"
+          },
+          "privacy_mode": {
+            "type": "string",
+            "title": "Privacy Mode",
+            "default": "percentage_masked"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "workspace_name",
+          "payload"
+        ],
+        "title": "PackageExportRequest"
+      },
+      "PaymentMathSummary": {
+        "properties": {
+          "cash_net_amount_brl": {
+            "type": "number",
+            "title": "Cash Net Amount Brl"
+          },
+          "installments_total_brl": {
+            "type": "number",
+            "title": "Installments Total Brl"
+          },
+          "installments_npv_cdi_brl": {
+            "type": "number",
+            "title": "Installments Npv Cdi Brl"
+          },
+          "cdi_saved_brl": {
+            "type": "number",
+            "title": "Cdi Saved Brl"
+          },
+          "recommended_payment": {
+            "type": "string",
+            "enum": [
+              "CASH_PIX",
+              "CREDIT_INSTALLMENTS",
+              "DO_NOT_BUY"
+            ],
+            "title": "Recommended Payment"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cash_net_amount_brl",
+          "installments_total_brl",
+          "installments_npv_cdi_brl",
+          "cdi_saved_brl",
+          "recommended_payment",
+          "explanation"
+        ],
+        "title": "PaymentMathSummary"
+      },
+      "PeerCorrelation": {
+        "properties": {
+          "peer_ticker": {
+            "type": "string",
+            "title": "Peer Ticker"
+          },
+          "correlation": {
+            "type": "number",
+            "title": "Correlation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "peer_ticker",
+          "correlation"
+        ],
+        "title": "PeerCorrelation"
+      },
+      "PortfolioHolding": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "sector": {
+            "type": "string",
+            "title": "Sector",
+            "default": "Outros"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Quantity"
+          },
+          "avg_cost_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Avg Cost Brl"
+          },
+          "current_price_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Current Price Brl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "quantity",
+          "avg_cost_brl",
+          "current_price_brl"
+        ],
+        "title": "PortfolioHolding"
+      },
+      "PreTradeRiskRequest": {
+        "properties": {
+          "proposed_asset": {
+            "$ref": "#/components/schemas/B3AssetSnapshot"
+          },
+          "proposed_amount_brl": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Proposed Amount Brl"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioHolding"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "catalog": {
+            "items": {
+              "$ref": "#/components/schemas/B3AssetSnapshot"
+            },
+            "type": "array",
+            "title": "Catalog"
+          },
+          "cdi_annual_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Cdi Annual Pct",
+            "default": 10.5
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposed_asset",
+          "proposed_amount_brl"
+        ],
+        "title": "PreTradeRiskRequest"
+      },
+      "PreTradeRiskResponse": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "pre_volatility_pct": {
+            "type": "number",
+            "title": "Pre Volatility Pct"
+          },
+          "post_volatility_pct": {
+            "type": "number",
+            "title": "Post Volatility Pct"
+          },
+          "pre_beta_vs_ibov": {
+            "type": "number",
+            "title": "Pre Beta Vs Ibov"
+          },
+          "post_beta_vs_ibov": {
+            "type": "number",
+            "title": "Post Beta Vs Ibov"
+          },
+          "pre_sharpe_vs_cdi": {
+            "type": "number",
+            "title": "Pre Sharpe Vs Cdi"
+          },
+          "post_sharpe_vs_cdi": {
+            "type": "number",
+            "title": "Post Sharpe Vs Cdi"
+          },
+          "pre_sector_hhi": {
+            "type": "number",
+            "title": "Pre Sector Hhi"
+          },
+          "post_sector_hhi": {
+            "type": "number",
+            "title": "Post Sector Hhi"
+          },
+          "post_sector_weight_pct": {
+            "type": "number",
+            "title": "Post Sector Weight Pct"
+          },
+          "post_ticker_weight_pct": {
+            "type": "number",
+            "title": "Post Ticker Weight Pct"
+          },
+          "correlation_alerts": {
+            "items": {
+              "$ref": "#/components/schemas/CorrelationAlert"
+            },
+            "type": "array",
+            "title": "Correlation Alerts"
+          },
+          "correlation_matrix": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Correlation Matrix"
+          },
+          "risk_verdict": {
+            "type": "string",
+            "enum": [
+              "DIVERSIFIES",
+              "NEUTRAL",
+              "CONCENTRATES"
+            ],
+            "title": "Risk Verdict"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "pre_volatility_pct",
+          "post_volatility_pct",
+          "pre_beta_vs_ibov",
+          "post_beta_vs_ibov",
+          "pre_sharpe_vs_cdi",
+          "post_sharpe_vs_cdi",
+          "pre_sector_hhi",
+          "post_sector_hhi",
+          "post_sector_weight_pct",
+          "post_ticker_weight_pct",
+          "correlation_alerts",
+          "correlation_matrix",
+          "risk_verdict",
+          "summary"
+        ],
+        "title": "PreTradeRiskResponse"
+      },
+      "PreTradeTaxRequest": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "title": "Side",
+            "default": "SELL"
+          },
+          "trade_mode": {
+            "type": "string",
+            "enum": [
+              "swing",
+              "day_trade"
+            ],
+            "title": "Trade Mode",
+            "default": "swing"
+          },
+          "quantity": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Quantity"
+          },
+          "proposed_price_brl": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Proposed Price Brl"
+          },
+          "avg_cost_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Avg Cost Brl",
+            "default": 0.0
+          },
+          "fees_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fees Brl",
+            "default": 0.0
+          },
+          "competence_month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$",
+            "title": "Competence Month"
+          },
+          "existing_month_trades": {
+            "items": {
+              "$ref": "#/components/schemas/TradeRecordIn"
+            },
+            "type": "array",
+            "title": "Existing Month Trades"
+          },
+          "prior_loss_swing_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prior Loss Swing Brl",
+            "default": 0.0
+          },
+          "prior_loss_day_trade_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prior Loss Day Trade Brl",
+            "default": 0.0
+          },
+          "prior_loss_fii_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prior Loss Fii Brl",
+            "default": 0.0
+          },
+          "is_offshore_exchange": {
+            "type": "boolean",
+            "title": "Is Offshore Exchange",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "quantity",
+          "proposed_price_brl",
+          "competence_month"
+        ],
+        "title": "PreTradeTaxRequest"
+      },
+      "PreTradeTaxResponse": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL"
+            ],
+            "title": "Side"
+          },
+          "gross_trade_value_brl": {
+            "type": "number",
+            "title": "Gross Trade Value Brl"
+          },
+          "estimated_pnl_brl": {
+            "type": "number",
+            "title": "Estimated Pnl Brl"
+          },
+          "applicable_tax_rate_pct": {
+            "type": "number",
+            "title": "Applicable Tax Rate Pct"
+          },
+          "estimated_tax_brl": {
+            "type": "number",
+            "title": "Estimated Tax Brl"
+          },
+          "exemption_rule": {
+            "type": "string",
+            "title": "Exemption Rule"
+          },
+          "remaining_exemption_headroom_brl": {
+            "type": "number",
+            "title": "Remaining Exemption Headroom Brl"
+          },
+          "breaches_exemption_limit": {
+            "type": "boolean",
+            "title": "Breaches Exemption Limit"
+          },
+          "net_breakeven_exit_price_brl": {
+            "type": "number",
+            "title": "Net Breakeven Exit Price Brl"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "side",
+          "gross_trade_value_brl",
+          "estimated_pnl_brl",
+          "applicable_tax_rate_pct",
+          "estimated_tax_brl",
+          "exemption_rule",
+          "remaining_exemption_headroom_brl",
+          "breaches_exemption_limit",
+          "net_breakeven_exit_price_brl",
+          "notes"
+        ],
+        "title": "PreTradeTaxResponse"
+      },
+      "PriceHistoryPointIn": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Price"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "price"
+        ],
+        "title": "PriceHistoryPointIn"
+      },
+      "PricePoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "price"
+        ],
+        "title": "PricePoint"
+      },
+      "QuarterlyFundamental": {
+        "properties": {
+          "quarter": {
+            "type": "string",
+            "title": "Quarter"
+          },
+          "revenue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revenue"
+          },
+          "net_income": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Income"
+          },
+          "ebitda": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ebitda"
+          },
+          "distributions": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distributions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quarter"
+        ],
+        "title": "QuarterlyFundamental"
+      },
+      "QuickReloadRequest": {
+        "properties": {
+          "tickers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Tickers"
+          },
+          "refresh_macro": {
+            "type": "boolean",
+            "title": "Refresh Macro",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "QuickReloadRequest"
+      },
+      "RagQueryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Query"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 5
+          },
+          "privacy_veil": {
+            "type": "boolean",
+            "title": "Privacy Veil",
+            "default": false
+          },
+          "workspace_state": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace State"
+          },
+          "extra_documents": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra Documents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "RagQueryRequest"
+      },
+      "SectorPercentiles": {
+        "properties": {
+          "income_percentile": {
+            "type": "number",
+            "title": "Income Percentile",
+            "default": 50.0
+          },
+          "quality_percentile": {
+            "type": "number",
+            "title": "Quality Percentile",
+            "default": 50.0
+          },
+          "valuation_percentile": {
+            "type": "number",
+            "title": "Valuation Percentile",
+            "default": 50.0
+          },
+          "solvency_percentile": {
+            "type": "number",
+            "title": "Solvency Percentile",
+            "default": 50.0
+          },
+          "sector_peer_count": {
+            "type": "integer",
+            "title": "Sector Peer Count",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "title": "SectorPercentiles"
+      },
+      "SnapshotCreateRequest": {
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id"
+          },
+          "structure_type": {
+            "type": "string",
+            "enum": [
+              "executive_summary",
+              "comparison_matrix",
+              "buy_decision_dossier",
+              "cashflow_audit"
+            ],
+            "title": "Structure Type"
+          },
+          "privacy_mode": {
+            "type": "string",
+            "enum": [
+              "full_brl",
+              "percentage_masked",
+              "scores_only"
+            ],
+            "title": "Privacy Mode",
+            "default": "percentage_masked"
+          },
+          "expires_in_hours": {
+            "type": "integer",
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Expires In Hours",
+            "default": 72
+          },
+          "allow_reviewer_feedback": {
+            "type": "boolean",
+            "title": "Allow Reviewer Feedback",
+            "default": true
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "workspace_id",
+          "structure_type",
+          "payload"
+        ],
+        "title": "SnapshotCreateRequest"
+      },
+      "SnapshotReviewIn": {
+        "properties": {
+          "reviewer_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Reviewer Name"
+          },
+          "reviewer_email": {
+            "type": "string",
+            "title": "Reviewer Email",
+            "default": ""
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "CAUTION",
+              "REJECT"
+            ],
+            "title": "Verdict"
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Comment",
+            "default": ""
+          },
+          "previous_hash": {
+            "type": "string",
+            "title": "Previous Hash",
+            "default": "GENESIS"
+          },
+          "payload_sha256": {
+            "type": "string",
+            "title": "Payload Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reviewer_name",
+          "verdict",
+          "payload_sha256"
+        ],
+        "title": "SnapshotReviewIn"
+      },
+      "StressScenarioResult": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "asset_shock_pct": {
+            "type": "number",
+            "title": "Asset Shock Pct"
+          },
+          "portfolio_loss_brl": {
+            "type": "number",
+            "title": "Portfolio Loss Brl"
+          },
+          "trade_loss_brl": {
+            "type": "number",
+            "title": "Trade Loss Brl"
+          },
+          "post_shock_net_worth_brl": {
+            "type": "number",
+            "title": "Post Shock Net Worth Brl"
+          },
+          "emergency_reserve_intact": {
+            "type": "boolean",
+            "title": "Emergency Reserve Intact"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "asset_shock_pct",
+          "portfolio_loss_brl",
+          "trade_loss_brl",
+          "post_shock_net_worth_brl",
+          "emergency_reserve_intact"
+        ],
+        "title": "StressScenarioResult"
+      },
+      "StressTestRequest": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "proposed_amount_brl": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Proposed Amount Brl"
+          },
+          "asset_volatility_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Asset Volatility Pct",
+            "default": 28.0
+          },
+          "cashflow": {
+            "$ref": "#/components/schemas/CashflowSummary"
+          },
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioHolding"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "cdi_annual_pct": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Cdi Annual Pct",
+            "default": 10.5
+          },
+          "dca_months": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 2.0,
+            "title": "Dca Months",
+            "default": 6
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "proposed_amount_brl",
+          "cashflow"
+        ],
+        "title": "StressTestRequest"
+      },
+      "StressTestResponse": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "recommended_max_position_brl": {
+            "type": "number",
+            "title": "Recommended Max Position Brl"
+          },
+          "proposed_exceeds_risk_cap": {
+            "type": "boolean",
+            "title": "Proposed Exceeds Risk Cap"
+          },
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/StressScenarioResult"
+            },
+            "type": "array",
+            "title": "Scenarios"
+          },
+          "dca_comparison": {
+            "$ref": "#/components/schemas/DcaComparison"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "recommended_max_position_brl",
+          "proposed_exceeds_risk_cap",
+          "scenarios",
+          "dca_comparison"
+        ],
+        "title": "StressTestResponse"
+      },
+      "SwanGoPackageV1": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "enum": [
+              "swango.v1",
+              "swangle.v1"
+            ],
+            "title": "Schema Version",
+            "default": "swango.v1"
+          },
+          "exported_at": {
+            "type": "string",
+            "title": "Exported At"
+          },
+          "workspace_name": {
+            "type": "string",
+            "title": "Workspace Name"
+          },
+          "privacy_mode": {
+            "type": "string",
+            "enum": [
+              "full_brl",
+              "percentage_masked",
+              "scores_only"
+            ],
+            "title": "Privacy Mode"
+          },
+          "payload_sha256": {
+            "type": "string",
+            "title": "Payload Sha256"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "exported_at",
+          "workspace_name",
+          "privacy_mode",
+          "payload_sha256",
+          "payload"
+        ],
+        "title": "SwanGoPackageV1"
+      },
+      "TradeRecordIn": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "SELL",
+              "DIVIDEND",
+              "JCP"
+            ],
+            "title": "Side"
+          },
+          "trade_mode": {
+            "type": "string",
+            "enum": [
+              "swing",
+              "day_trade",
+              "income"
+            ],
+            "title": "Trade Mode",
+            "default": "swing"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Quantity"
+          },
+          "unit_price_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Unit Price Brl"
+          },
+          "fees_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Fees Brl",
+            "default": 0.0
+          },
+          "executed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Executed On"
+          },
+          "realized_pnl_brl": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Realized Pnl Brl"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "b3_xlsx",
+              "b3_csv",
+              "nota_pdf",
+              "us_broker_csv",
+              "crypto_csv",
+              "open_finance",
+              "ofx",
+              "csv"
+            ],
+            "title": "Source Type",
+            "default": "manual"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "side",
+          "quantity",
+          "unit_price_brl",
+          "executed_on"
+        ],
+        "title": "TradeRecordIn"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerificationActionIn": {
+        "properties": {
+          "actor_email": {
+            "type": "string",
+            "title": "Actor Email"
+          },
+          "actor_role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "editor",
+              "viewer",
+              "reviewer"
+            ],
+            "title": "Actor Role"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "commented",
+              "verified",
+              "flagged",
+              "rejected"
+            ],
+            "title": "Action"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment",
+            "default": ""
+          },
+          "previous_hash": {
+            "type": "string",
+            "title": "Previous Hash",
+            "default": "GENESIS"
+          },
+          "payload_sha256": {
+            "type": "string",
+            "title": "Payload Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "actor_email",
+          "actor_role",
+          "action",
+          "payload_sha256"
+        ],
+        "title": "VerificationActionIn"
+      },
+      "VerificationEventAppendRequest": {
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "default"
+          },
+          "actor_name": {
+            "type": "string",
+            "title": "Actor Name",
+            "default": "local-owner"
+          },
+          "actor_role": {
+            "type": "string",
+            "title": "Actor Role",
+            "default": "owner"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action",
+            "default": "verified"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment",
+            "default": ""
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          }
+        },
+        "type": "object",
+        "title": "VerificationEventAppendRequest"
+      },
+      "WarehouseSqlRequest": {
+        "properties": {
+          "sql": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 4,
+            "title": "Sql"
+          },
+          "max_rows": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Max Rows",
+            "default": 500
+          }
+        },
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "title": "WarehouseSqlRequest"
+      },
+      "WorkspaceSaveRequest": {
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "default": "default"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Meu Workspace SwanGo"
+          },
+          "privacy_veil": {
+            "type": "boolean",
+            "title": "Privacy Veil",
+            "default": false
+          },
+          "state": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "title": "WorkspaceSaveRequest"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+github_owner             = "Celio1878"
+github_repo_name         = "swango-services"
+manage_github_governance = false
+enable_free_cloud        = false

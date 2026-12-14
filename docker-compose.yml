@@ -1,0 +1,23 @@
+services:
+  swango-services:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: swango-services
+    # Host networking lets the container reach host Ollama on http://127.0.0.1:11434
+    # while binding strictly to loopback http://127.0.0.1:8020.
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      SWANGO_HOST: "127.0.0.1"
+      SWANGO_PORT: "8020"
+      SWANGO_DATA_DIR: "/app/data"
+      SWANGO_OLLAMA_URL: "${SWANGO_OLLAMA_URL:-http://127.0.0.1:11434}"
+      SWANGO_LLM_FAST_MODEL: "${SWANGO_LLM_FAST_MODEL:-llama3.1:latest}"
+      SWANGO_LLM_DEEP_MODEL: "${SWANGO_LLM_DEEP_MODEL:-qwen3.5:9b}"
+      SWANGO_LLM_ALT_MODEL: "${SWANGO_LLM_ALT_MODEL:-qwen3.5-fast:9b}"
+      SWANGO_LLM_VISION_MODEL: "${SWANGO_LLM_VISION_MODEL:-qwen3.5-fast:9b}"
+      SWANGO_LLM_TIMEOUT_SEC: "${SWANGO_LLM_TIMEOUT_SEC:-120.0}"
+      SWANGO_ETL_CRON_ENABLED: "${SWANGO_ETL_CRON_ENABLED:-false}"
+    volumes:
+      - ./data:/app/data

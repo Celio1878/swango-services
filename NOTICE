@@ -1,0 +1,21 @@
+SwanGo Desktop Orchestrator (swango-services)
+Copyright 2026 Aldeon / SwanGo Contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+Third-Party Open-Source Software & Public Data Notices:
+- DuckDB (MIT License) & dbt-core / dbt-duckdb (Apache-2.0)
+- FastAPI / Starlette / SQLModel / Pydantic (MIT / BSD)
+- Local LLM Runtime: Ollama (MIT) with user-installed local models
+  - Qwen3 / Qwen3.5 / Qwen2.5 weights (Apache-2.0)
+  - Llama 3.1 Community License (user-provided on host Ollama, not bundled)
+- Official & Public Financial Data Sources (fetched locally on user request):
+  - B3 COTAHIST Historical Series (bvmf.bmfbovespa.com.br)
+  - CVM Dados Abertos (dados.cvm.gov.br)
+  - Banco Central do Brasil SGS API (api.bcb.gov.br)
+  - Tesouro Transparente (tesourotransparente.gov.br)
+  - SEC EDGAR Public XBRL Facts (data.sec.gov)
+  - Public Crypto Spot OHLCV (Binance / Coinbase public endpoints)
+
+Disclaimer: SwanGo is strictly an educational, data-engineering, and analytical
+tool — never regulated investment advice (CVM Resolution 20).

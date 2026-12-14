@@ -1,0 +1,24 @@
+version: 2
+
+unit_tests:
+  - name: test_mart_asset_fundamentals_combines_b3_cvm_fii_and_crypto
+    description: "Verifies Gold mart computes FII P/VP and DY 12m, links CVM ROE to Stocks, and unions Crypto BRL prices."
+    model: mart_asset_fundamentals
+    given:
+      - input: ref("stg_b3_quotes")
+        rows:
+          - {trade_date: "2026-11-17", ticker: "HGLG11", asset_class: "FII", company_short_name: "PATRIA LOG", close_price: 150.00, daily_return_raw: 0.01, ingested_at: "2026-11-17 23:00:00+00"}
+      - input: ref("stg_cvm_statements")
+        rows: []
+      - input: ref("stg_cvm_fii_monthly")
+        rows:
+          - {reference_date: "2026-10-31", cnpj: "11.728.688/0001-47", ticker: "HGLG11", fund_name: "Pátria Logística FII", segment: "Logística", nav_per_share_brl: 160.00, monthly_dividend_per_share_brl: 1.10, dividends_12m_per_share_brl: 13.20, vacancy_rate_pct: 3.5, version: 1}
+      - input: ref("stg_sec_edgar_fundamentals")
+        rows: []
+      - input: ref("stg_crypto_daily")
+        rows:
+          - {trade_date: "2026-11-17", symbol: "BTC", close_price_brl: 520000.00, daily_return_brl: 0.02, ingested_at: "2026-11-17 23:00:00+00"}
+    expect:
+      rows:
+        - {ticker: "HGLG11", asset_class: "FII", close_price_brl: 150.0, p_vp: 0.94, dy_12m_pct: 8.8, vacancy_rate_pct: 3.5, data_source: "dbt_gold_cache"}
+        - {ticker: "BTC", asset_class: "CRYPTO", close_price_brl: 520000.0, p_vp: null, dy_12m_pct: 0.0, vacancy_rate_pct: null, data_source: "crypto_public_feed"}

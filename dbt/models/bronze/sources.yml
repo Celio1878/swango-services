@@ -1,0 +1,74 @@
+version: 2
+
+sources:
+  - name: swango_bronze
+    description: "Official free Brazilian market (B3/CVM/BCB/Tesouro), public Crypto spot OHLCV, and SEC EDGAR XBRL Bronze tables in local DuckDB."
+    schema: swango_market
+    config:
+      loaded_at_field: ingested_at
+      freshness:
+        warn_after: { count: 2, period: day }
+        error_after: { count: 5, period: day }
+    tables:
+      - name: cotahist_daily
+        description: "Raw daily B3 COTAHIST closing quotes and volumes (Lote Padrão 010)."
+        columns:
+          - name: trade_date
+            description: "Official B3 trading session date."
+            data_tests: [not_null]
+          - name: ticker
+            description: "B3 security ticker (e.g., WEGE3, HGLG11, BOVA11, NVDC34)."
+            data_tests: [not_null]
+          - name: close_price
+            description: "Session closing price in BRL."
+            data_tests: [not_null]
+      - name: b3_index_daily
+        description: "Daily B3 benchmark index levels (IBOV, IFIX, IDIV)."
+        columns:
+          - name: trade_date
+            description: "Trading session date."
+          - name: index_code
+            description: "Benchmark code (IBOV, IFIX, IDIV)."
+          - name: close_points
+            description: "Index closing level."
+      - name: cvm_fundamentals
+        description: "Raw CVM Dados Abertos DFP/ITR accounting statement rows."
+        config:
+          freshness:
+            warn_after: { count: 95, period: day }
+            error_after: { count: 140, period: day }
+        columns:
+          - name: reference_date
+            description: "Filing reference period end date."
+          - name: cvm_code
+            description: "Official CVM issuer identifier (CD_CVM)."
+          - name: account_code
+            description: "CPC/IFRS hierarchical account code (e.g., 3.01, 3.05, 3.11, 2.03)."
+      - name: cvm_cad_cia
+        description: "Official CVM listed company registry with sector, CNPJ, and primary B3 ticker bridge."
+        config:
+          freshness:
+            warn_after: { count: 14, period: day }
+            error_after: { count: 30, period: day }
+      - name: cvm_fii_monthly
+        description: "Official CVM FII monthly report metrics (NAV, shares, vacancy, distributions)."
+        config:
+          freshness:
+            warn_after: { count: 35, period: day }
+            error_after: { count: 50, period: day }
+      - name: macro_series
+        description: "Banco Central do Brasil SGS daily/monthly series (SELIC 432, CDI 4389, IPCA 433, PTAX 1)."
+      - name: tesouro_yields
+        description: "Tesouro Transparente daily Brazilian sovereign bond yields."
+      - name: crypto_ohlcv
+        description: "Public daily crypto spot OHLCV candles (Coinbase / Binance public market endpoints)."
+        config:
+          freshness:
+            warn_after: { count: 1, period: day }
+            error_after: { count: 3, period: day }
+      - name: sec_edgar_facts
+        description: "Public-domain SEC EDGAR XBRL facts for B3 BDR parent issuers and US stocks."
+        config:
+          freshness:
+            warn_after: { count: 95, period: day }
+            error_after: { count: 140, period: day }

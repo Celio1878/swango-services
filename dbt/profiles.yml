@@ -1,0 +1,13 @@
+swango_duckdb:
+  target: "{{ env_var('DBT_TARGET', 'local') }}"
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('SWANGO_DUCKDB_PATH', './data/swango.duckdb') }}"
+      schema: swango_market
+      threads: 4
+    ci:
+      type: duckdb
+      path: "{{ env_var('SWANGO_DUCKDB_PATH', ':memory:') }}"
+      schema: swango_market
+      threads: 2

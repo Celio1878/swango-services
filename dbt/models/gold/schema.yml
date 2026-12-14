@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: mart_asset_fundamentals
+    description: "Unified Gold analytical mart combining B3 quotes, CVM LTM fundamentals, FII monthly metrics, SEC EDGAR BDR fundamentals, and Crypto spot prices."
+    columns:
+      - name: ticker
+        description: "Canonical asset symbol."
+        data_tests: [not_null, unique]
+      - name: asset_class
+        description: "Normalized asset class across B3 and Crypto."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["STOCK", "FII", "ETF", "BDR", "CRYPTO", "US_STOCK"]
+      - name: close_price_brl
+        description: "Latest observed closing price in BRL."
+        data_tests: [not_null]
+
+  - name: mart_asset_risk_correlation
+    description: "252-day annualized volatility, max drawdown, Beta vs IBOV, Sharpe vs CDI, VaR 95%, and top pairwise correlations."
+    columns:
+      - name: ticker
+        description: "Canonical asset symbol."
+        data_tests: [not_null, unique]
+
+  - name: mart_sector_benchmarks
+    description: "Sector & asset-class peer percentile ranks for valuation, quality, income, and solvency."
+    columns:
+      - name: ticker
+        description: "Canonical asset symbol."
+        data_tests: [not_null, unique]
+
+  - name: mart_macro_benchmarks
+    description: "Single-row latest Brazilian macro benchmark snapshot synced nightly to Supabase macro_benchmarks."
+    columns:
+      - name: id
+        description: "Constant key BR_MACRO."
+        data_tests: [not_null, unique]
+
+  - name: mart_b3_hot_cache
+    description: "Publish-ready denormalized projection synced to Supabase public.b3_asset_cache after dbt test passes."
+    columns:
+      - name: ticker
+        description: "Primary key matching public.b3_asset_cache.ticker."
+        data_tests: [not_null, unique]
+      - name: deterministic_score
+        description: "Deterministic 15-98 quality score grounded on verified official metrics."
+        data_tests: [not_null]

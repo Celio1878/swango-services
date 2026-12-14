@@ -1,0 +1,26 @@
+name: "swango_market_dbt"
+version: "2.0.0"
+config-version: 2
+
+profile: "swango_duckdb"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  swango_market_dbt:
+    silver:
+      +materialized: incremental
+      +on_schema_change: sync_all_columns
+      +tags: ["silver", "swango"]
+    gold:
+      +materialized: table
+      +tags: ["gold", "swango"]

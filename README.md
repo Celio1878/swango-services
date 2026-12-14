@@ -1,0 +1,22 @@
+# SwanGo Services (v2.0.0 — Zero-Cloud, Local-First Desktop Orchestrator)
+
+100% free, Apache-2.0 open-source, login-free, zero-cloud desktop orchestrator for **SwanGo** (`http://127.0.0.1:8020`).
+
+## Stack
+- **API:** Python 3.12 + FastAPI (`<0.135.0`) + SQLModel (SQLite WAL `0o600`) + `PrivateNetworkAccessMiddleware` + `StrictOriginMiddleware`
+- **Market Warehouse & Reloads:** Embedded **DuckDB** + `dbt-duckdb` (9 Bronze / 6 Silver / 5 Gold models, 49 data-quality tests, publish-gated sync to local SQLite WAL, `APScheduler` nightly ETL, two-tier `/v1/markets/reload/quick` & `/etl/stream` SSE reload, and `read_only=True` `/warehouse/query` + `/ai/nl-to-sql`)
+- **Local Machine Learning Workbench (`/v1/ml/*`):** `numpy` + `scikit-learn` Walk-Forward Ridge / GradientBoosting Forecasting + EWMA Volatility Cones (chronological split before scaling), K-Means + Silhouette + 2D PCA Regime Clustering, Isolation Forest Market/Cashflow Anomaly Detection, and RandomForest Permutation Feature Importance
+- **Local AI (Text, Documents & Graphs — Zero Speech/TTS):**
+  - Host Ollama two-lane (`llama3.1:latest` fast + `qwen3.5:9b` deep + `qwen3.5-fast:9b` CLIP vision, `trust_env=False`, `think: false`, `num_ctx=4096`) + model switcher (`model_override`)
+  - Grounded RAG Copilot Chat (`/v1/ai/copilot`), Chart Explanation (`/v1/ai/explain-chart`), Per-Section Multi-Pass Research Dossiers + **Numeric Grounding & CVM Res. 20 Compliance Critic**
+  - **NL-to-Deterministic Simulation & Graph Copilot** (strict JSON -> Can-I-Buy, Stress Test, 1,000-path Monte Carlo, DARF)
+  - **Multi-Document Local Financial RAG** (BM25 + 3-gram + optional Ollama `/api/embed`, `[PRIVACY_VEILED]`-safe)
+  - **Hybrid Document Ingestion** (deterministic `pypdf`/XLSX/OFX/CSV first -> local CLIP Vision OCR fallback for scanned SINACOR notes & receipts)
+- **Verifiable Sharing & Backups:** Stateless `#v1=` URL-fragment SHA-256 packages + PBKDF2-HMAC-SHA256 Fernet encrypted backups.
+
+## Quickstart
+```bash
+uv sync --extra dev
+uv run swango doctor
+uv run swango serve
+```

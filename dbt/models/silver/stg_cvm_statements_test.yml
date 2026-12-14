@@ -1,0 +1,23 @@
+version: 2
+
+unit_tests:
+  - name: test_stg_cvm_statements_resolves_latest_version_and_computes_q4_ltm
+    description: "Verifies amended CVM filing version selection and standalone Q4 = DFP - 9M ITR calculation."
+    model: stg_cvm_statements
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: source("swango_bronze", "cvm_fundamentals")
+        rows:
+          - {reference_date: "2025-09-30", cvm_code: "005410", cnpj: "84.429.695/0001-11", ticker: "WEGE3", statement_type: "DRE", filing_type: "ITR", account_code: "3.01", amount_brl: 28000000000, version: 1, ingested_at: "2025-11-01 00:00:00+00"}
+          - {reference_date: "2025-12-31", cvm_code: "005410", cnpj: "84.429.695/0001-11", ticker: "WEGE3", statement_type: "DRE", filing_type: "DFP", account_code: "3.01", amount_brl: 35000000000, version: 1, ingested_at: "2026-02-20 00:00:00+00"}
+          - {reference_date: "2025-12-31", cvm_code: "005410", cnpj: "84.429.695/0001-11", ticker: "WEGE3", statement_type: "DRE", filing_type: "DFP", account_code: "3.01", amount_brl: 38000000000, version: 2, ingested_at: "2026-03-01 00:00:00+00"}
+          - {reference_date: "2025-12-31", cvm_code: "005410", cnpj: "84.429.695/0001-11", ticker: "WEGE3", statement_type: "BPP", filing_type: "DFP", account_code: "2.03", amount_brl: 20000000000, version: 2, ingested_at: "2026-03-01 00:00:00+00"}
+      - input: source("swango_bronze", "cvm_cad_cia")
+        rows:
+          - {cvm_code: "005410", cnpj: "84.429.695/0001-11", company_name: "WEG S.A.", ticker_root: "WEGE", ticker_primary: "WEGE3", sector: "Bens Industriais", subsector: "Máquinas", status: "ATIVO", ingested_at: "2026-03-01 00:00:00+00"}
+    expect:
+      rows:
+        - {cvm_code: "005410", reference_date: "2025-09-30", version: 1, revenue_quarter_brl: 28000000000, revenue_ltm_brl: 28000000000, shareholders_equity_brl: null}
+        - {cvm_code: "005410", reference_date: "2025-12-31", version: 2, revenue_quarter_brl: 10000000000, revenue_ltm_brl: 38000000000, shareholders_equity_brl: 20000000000}
