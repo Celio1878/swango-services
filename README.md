@@ -13,6 +13,7 @@
   - **Multi-Document Local Financial RAG** (BM25 + 3-gram + optional Ollama `/api/embed`, `[PRIVACY_VEILED]`-safe)
   - **Hybrid Document Ingestion** (deterministic `pypdf`/XLSX/OFX/CSV first -> local CLIP Vision OCR fallback for scanned SINACOR notes & receipts)
 - **Tax-Aware Rebalancing (`/v1/finances/rebalance`):** Pure-function `Contribution-Only` (`R$ 0` DARF) and `Full Rebalance` planner respecting Brazil's `R$ 20,000/mo` stock DARF exemption and non-exempt FII (20%) / ETF & BDR (15%) rules.
+- **Integrated Receita Federal CBS Sync (`/v1/tax-reform/*`):** Local OS Keyring/Fernet OAuth 2.0 vault + 55-min cached token + automated 4-step async `apuracao-cbs` v2 flow (`debitos`, `creditos`, `pagamentos`, `recolhimentos`, `pcont`, `rad`) + loopback-only local RTC Calculator health probe.
 - **Verifiable Sharing & Backups:** Stateless `#v1=` URL-fragment SHA-256 packages + cross-compatible **PBKDF2-HMAC-SHA256 (`600_000` iters) + AES-256-GCM** encrypted backups (with legacy Fernet decrypt compatibility).
 
 ## Quickstart

@@ -26,6 +26,7 @@ from src.routers import (
     ml_router,
     research_router,
     sharing_router,
+    tax_reform_router,
     workspace_router,
 )
 from src.scheduler.worker import local_etl_scheduler
@@ -125,6 +126,7 @@ app.include_router(finances_router)
 app.include_router(research_router)
 app.include_router(ai_router)
 app.include_router(sharing_router)
+app.include_router(tax_reform_router)
 app.include_router(workspace_router)
 
 

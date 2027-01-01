@@ -1873,6 +1873,231 @@
         }
       }
     },
+    "/v1/tax-reform/cbs/status": {
+      "get": {
+        "tags": [
+          "tax-reform"
+        ],
+        "summary": "Cbs Status",
+        "operationId": "cbs_status_v1_tax_reform_cbs_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CbsCredentialsStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tax-reform/cbs/credentials": {
+      "put": {
+        "tags": [
+          "tax-reform"
+        ],
+        "summary": "Update Cbs Credentials",
+        "operationId": "update_cbs_credentials_v1_tax_reform_cbs_credentials_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CbsCredentialsUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CbsCredentialsStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tax-reform"
+        ],
+        "summary": "Delete Cbs Credentials",
+        "operationId": "delete_cbs_credentials_v1_tax_reform_cbs_credentials_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CbsCredentialsStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tax-reform/cbs/sync": {
+      "post": {
+        "tags": [
+          "tax-reform"
+        ],
+        "summary": "Sync Cbs",
+        "operationId": "sync_cbs_v1_tax_reform_cbs_sync_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CbsSyncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CbsSyncSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tax-reform/cbs/poll/{ticket}": {
+      "get": {
+        "tags": [
+          "tax-reform"
+        ],
+        "summary": "Poll Cbs",
+        "operationId": "poll_cbs_v1_tax_reform_cbs_poll__ticket__get",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket"
+            }
+          },
+          {
+            "name": "operation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "debitos",
+                "creditos",
+                "pagamentos",
+                "recolhimentos",
+                "pcont",
+                "rad"
+              ],
+              "type": "string",
+              "default": "debitos",
+              "title": "Operation"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CbsSyncSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tax-reform/rtc/health": {
+      "get": {
+        "tags": [
+          "tax-reform"
+        ],
+        "summary": "Rtc Health",
+        "operationId": "rtc_health_v1_tax_reform_rtc_health_get",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "http://127.0.0.1:8080",
+              "title": "Url"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RtcHealthResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/workspace": {
       "get": {
         "tags": [
@@ -3231,6 +3456,204 @@
           "liquid_emergency_reserve_brl"
         ],
         "title": "CashflowSummary"
+      },
+      "CbsCredentialsStatusResponse": {
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "prr",
+              "prod"
+            ],
+            "title": "Environment"
+          },
+          "vault_backend": {
+            "type": "string",
+            "title": "Vault Backend"
+          },
+          "token_cached": {
+            "type": "boolean",
+            "title": "Token Cached"
+          },
+          "base_url": {
+            "type": "string",
+            "title": "Base Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "configured",
+          "environment",
+          "vault_backend",
+          "token_cached",
+          "base_url"
+        ],
+        "title": "CbsCredentialsStatusResponse"
+      },
+      "CbsCredentialsUpdateRequest": {
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 4,
+            "title": "Client Id"
+          },
+          "client_secret": {
+            "type": "string",
+            "maxLength": 512,
+            "minLength": 4,
+            "title": "Client Secret"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "prr",
+              "prod"
+            ],
+            "title": "Environment",
+            "default": "prr"
+          }
+        },
+        "type": "object",
+        "required": [
+          "client_id",
+          "client_secret"
+        ],
+        "title": "CbsCredentialsUpdateRequest"
+      },
+      "CbsSyncRequest": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "debitos",
+              "creditos",
+              "pagamentos",
+              "recolhimentos",
+              "pcont",
+              "rad"
+            ],
+            "title": "Operation",
+            "default": "debitos"
+          },
+          "cnpj_base": {
+            "type": "string",
+            "maxLength": 18,
+            "minLength": 8,
+            "title": "Cnpj Base"
+          },
+          "period_start": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 7,
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 7,
+            "title": "Period End"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "title": "Dry Run",
+            "default": false
+          },
+          "max_poll_seconds": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Max Poll Seconds",
+            "default": 12
+          }
+        },
+        "type": "object",
+        "required": [
+          "cnpj_base",
+          "period_start",
+          "period_end"
+        ],
+        "title": "CbsSyncRequest"
+      },
+      "CbsSyncSummaryResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "processing",
+              "dry_run",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "debitos",
+              "creditos",
+              "pagamentos",
+              "recolhimentos",
+              "pcont",
+              "rad"
+            ],
+            "title": "Operation"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "prr",
+              "prod"
+            ],
+            "title": "Environment"
+          },
+          "tiquete_solicitacao": {
+            "type": "string",
+            "title": "Tiquete Solicitacao",
+            "default": ""
+          },
+          "total_debits_brl": {
+            "type": "number",
+            "title": "Total Debits Brl",
+            "default": 0.0
+          },
+          "total_credits_brl": {
+            "type": "number",
+            "title": "Total Credits Brl",
+            "default": 0.0
+          },
+          "net_cbs_brl": {
+            "type": "number",
+            "title": "Net Cbs Brl",
+            "default": 0.0
+          },
+          "item_count": {
+            "type": "integer",
+            "title": "Item Count",
+            "default": 0
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": ""
+          },
+          "raw_preview": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Raw Preview"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "operation",
+          "environment"
+        ],
+        "title": "CbsSyncSummaryResponse"
       },
       "ChecklistItem": {
         "properties": {
@@ -5286,6 +5709,40 @@
           "warnings"
         ],
         "title": "RebalanceResponse"
+      },
+      "RtcHealthResponse": {
+        "properties": {
+          "reachable": {
+            "type": "boolean",
+            "title": "Reachable"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "reachable",
+          "url"
+        ],
+        "title": "RtcHealthResponse"
       },
       "SectorPercentiles": {
         "properties": {

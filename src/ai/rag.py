@@ -92,6 +92,29 @@ ACADEMY_KNOWLEDGE_CHUNKS: tuple[dict[str, str], ...] = (
             "Evaluate B3 stocks via CVM DFP/ITR LTM ROE, net margin, Net Debt / EBITDA, and compare expected returns against risk-free SELIC/CDI and Tesouro IPCA+ real yields."
         ),
     },
+    {
+        "doc_id": "academy:tax-reform-lc214",
+        "source_type": "academy",
+        "title": "Brazilian Tax Reform (EC 132/2023 & LC 214/2025) — Household & PJ Impact",
+        "citation": "SwanGo Tax Reform · LC 214/2025",
+        "content": (
+            "Brazil transitions from PIS/COFINS/IPI/ICMS/ISS to the dual VAT (CBS federal + IBS state/municipal) plus Imposto Seletivo (IS) between 2026 and 2033: "
+            "2026 test rates (0.9% CBS, 0.1% IBS), 2027 full CBS replacing PIS/COFINS, 2029-2032 gradual ICMS/ISS phase-out, and 2033 full IVA Dual. "
+            "Includes 0% Cesta Básica Nacional, 60% and 30% reduced brackets, CadÚnico Cashback on utilities and essential food, Split Payment cashflow retention, "
+            "and Simples Nacional Por Dentro vs Por Fora credit-transfer choice."
+        ),
+    },
+    {
+        "doc_id": "academy:apuracao-cbs-sync",
+        "source_type": "academy",
+        "title": "Receita Federal Apuração Assistida CBS v2 Integration",
+        "citation": "Receita Federal · docs.receitafederal.gov.br/apuracao-cbs",
+        "content": (
+            "SwanGo Desktop Orchestrator (127.0.0.1:8020) stores Receita Federal OAuth2 Client Credentials encrypted in its local OS Keyring/Fernet vault "
+            "and executes the 4-step async apuracao-cbs v2 flow (POST /token -> POST /debitos|/creditos|/pcont|/rad -> GET /situacao/{ticket} -> GET /download/{ticket} -> "
+            "unsigned GET urlAssinada) to summarize debits, credits, and net CBS directly into your personal or PJ cashflow."
+        ),
+    },
 )
 
 
