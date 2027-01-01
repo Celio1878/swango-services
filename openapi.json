@@ -1165,6 +1165,47 @@
         }
       }
     },
+    "/v1/finances/rebalance": {
+      "post": {
+        "tags": [
+          "finances"
+        ],
+        "summary": "Rebalance Portfolio",
+        "operationId": "rebalance_portfolio_v1_finances_rebalance_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebalanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebalanceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/finances/pipeline-audit": {
       "post": {
         "tags": [
@@ -3009,7 +3050,7 @@
           "analysis_only_notice": {
             "type": "string",
             "title": "Analysis Only Notice",
-            "default": "Plataforma 100% anal\u00edtica e de engenharia de dados \u2014 sem integra\u00e7\u00e3o externa para compra ou execu\u00e7\u00e3o de ordens."
+            "default": "Plataforma 100% analítica e de engenharia de dados — sem integração externa para compra ou execução de ordens."
           },
           "checklist": {
             "items": {
@@ -5003,6 +5044,248 @@
           "query"
         ],
         "title": "RagQueryRequest"
+      },
+      "RebalanceClassAction": {
+        "properties": {
+          "asset_class": {
+            "type": "string",
+            "title": "Asset Class"
+          },
+          "current_value_brl": {
+            "type": "number",
+            "title": "Current Value Brl"
+          },
+          "current_pct": {
+            "type": "number",
+            "title": "Current Pct"
+          },
+          "target_pct": {
+            "type": "number",
+            "title": "Target Pct"
+          },
+          "drift_pct": {
+            "type": "number",
+            "title": "Drift Pct"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "TRIM",
+              "HOLD"
+            ],
+            "title": "Action"
+          },
+          "delta_brl": {
+            "type": "number",
+            "title": "Delta Brl"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asset_class",
+          "current_value_brl",
+          "current_pct",
+          "target_pct",
+          "drift_pct",
+          "action",
+          "delta_brl"
+        ],
+        "title": "RebalanceClassAction"
+      },
+      "RebalanceHoldingInput": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "enum": [
+              "STOCK",
+              "FII",
+              "ETF",
+              "BDR",
+              "CRYPTO",
+              "US_STOCK"
+            ],
+            "title": "Asset Class"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Quantity"
+          },
+          "current_price_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Current Price Brl"
+          },
+          "avg_cost_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Avg Cost Brl",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "quantity",
+          "current_price_brl"
+        ],
+        "title": "RebalanceHoldingInput"
+      },
+      "RebalanceHoldingSuggestion": {
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "title": "Ticker"
+          },
+          "asset_class": {
+            "type": "string",
+            "title": "Asset Class"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "BUY",
+              "TRIM"
+            ],
+            "title": "Action"
+          },
+          "amount_brl": {
+            "type": "number",
+            "title": "Amount Brl"
+          },
+          "suggested_qty": {
+            "type": "number",
+            "title": "Suggested Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticker",
+          "asset_class",
+          "action",
+          "amount_brl",
+          "suggested_qty"
+        ],
+        "title": "RebalanceHoldingSuggestion"
+      },
+      "RebalanceRequest": {
+        "properties": {
+          "holdings": {
+            "items": {
+              "$ref": "#/components/schemas/RebalanceHoldingInput"
+            },
+            "type": "array",
+            "title": "Holdings"
+          },
+          "target_allocation_pct": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Target Allocation Pct"
+          },
+          "new_contribution_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "New Contribution Brl",
+            "default": 0.0
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "contribution_only",
+              "full_rebalance"
+            ],
+            "title": "Mode",
+            "default": "contribution_only"
+          },
+          "existing_month_stock_sales_brl": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Existing Month Stock Sales Brl",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "title": "RebalanceRequest"
+      },
+      "RebalanceResponse": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "total_current_brl": {
+            "type": "number",
+            "title": "Total Current Brl"
+          },
+          "total_after_brl": {
+            "type": "number",
+            "title": "Total After Brl"
+          },
+          "projected_stock_sales_brl": {
+            "type": "number",
+            "title": "Projected Stock Sales Brl"
+          },
+          "total_month_stock_sales_brl": {
+            "type": "number",
+            "title": "Total Month Stock Sales Brl"
+          },
+          "stock_darf_exemption_limit_brl": {
+            "type": "number",
+            "title": "Stock Darf Exemption Limit Brl"
+          },
+          "stock_darf_exemption_breached": {
+            "type": "boolean",
+            "title": "Stock Darf Exemption Breached"
+          },
+          "estimated_taxable_non_exempt_sales_brl": {
+            "type": "number",
+            "title": "Estimated Taxable Non Exempt Sales Brl"
+          },
+          "class_actions": {
+            "items": {
+              "$ref": "#/components/schemas/RebalanceClassAction"
+            },
+            "type": "array",
+            "title": "Class Actions"
+          },
+          "holding_suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/RebalanceHoldingSuggestion"
+            },
+            "type": "array",
+            "title": "Holding Suggestions"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "total_current_brl",
+          "total_after_brl",
+          "projected_stock_sales_brl",
+          "total_month_stock_sales_brl",
+          "stock_darf_exemption_limit_brl",
+          "stock_darf_exemption_breached",
+          "estimated_taxable_non_exempt_sales_brl",
+          "class_actions",
+          "holding_suggestions",
+          "warnings"
+        ],
+        "title": "RebalanceResponse"
       },
       "SectorPercentiles": {
         "properties": {

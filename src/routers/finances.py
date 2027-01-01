@@ -4,6 +4,7 @@ from fastapi import APIRouter, File, HTTPException, Query, UploadFile
 
 from src.etl.bcb_macro_ingest import fetch_bcb_macro_benchmarks
 from src.etl.market_feed import fetch_live_b3_quote
+from src.models.rebalance_schemas import RebalanceRequest, RebalanceResponse
 from src.models.schemas import (
     CanIBuyRequest,
     CanIBuyResponse,
@@ -31,6 +32,7 @@ from src.services.importers import (
     parse_us_brokerage_csv,
     run_data_engineering_pipeline,
 )
+from src.services.rebalance import compute_portfolio_rebalance
 from src.services.risk_analytics import evaluate_pre_trade_risk
 from src.services.stress_test import evaluate_stress_and_dca
 
@@ -113,6 +115,11 @@ async def import_sinacor_pdf(file: UploadFile = File(...)):
     raw = await file.read()
     trades = await extract_sinacor_pdf_trades(raw)
     return {"count": len(trades), "trades": [t.model_dump(mode="json") for t in trades]}
+
+
+@router.post("/rebalance", response_model=RebalanceResponse)
+async def rebalance_portfolio(req: RebalanceRequest) -> RebalanceResponse:
+    return compute_portfolio_rebalance(req)
 
 
 @router.post("/pipeline-audit", response_model=DataEngineeringPipelineResponse)

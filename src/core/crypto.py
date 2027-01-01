@@ -12,9 +12,15 @@ from cryptography.fernet import Fernet, InvalidToken
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
+from src.core.crypto_gcm import (
+    AES_GCM_CIPHER,
+    PBKDF2_ITERATIONS,
+    decrypt_aes_gcm_envelope,
+    encrypt_aes_gcm_envelope,
+)
+
 KEYRING_SERVICE = "swango-local-vault"
 KEYRING_USERNAME = "master-key"
-PBKDF2_ITERATIONS = 600_000
 
 
 class LocalSecretVault:
@@ -125,25 +131,14 @@ def _derive_fernet_from_passphrase(passphrase: str, salt: bytes, iterations: int
 
 
 def encrypt_backup_payload(payload: dict[str, Any], passphrase: str) -> dict[str, Any]:
-    """Encrypt a portable SwanGo workspace backup using PBKDF2-HMAC-SHA256 (600k iters) + Fernet."""
-    clean = passphrase.strip()
-    if len(clean) < 8:
-        raise ValueError("Backup passphrase must be at least 8 characters.")
-    salt = os.urandom(16)
-    fernet = _derive_fernet_from_passphrase(clean, salt, PBKDF2_ITERATIONS)
-    raw = json.dumps(payload, separators=(",", ":"), sort_keys=True, ensure_ascii=False).encode("utf-8")
-    ciphertext = fernet.encrypt(raw).decode("utf-8")
-    return {
-        "schema_version": "swango.backup.v2",
-        "kdf": "pbkdf2-sha256",
-        "iterations": PBKDF2_ITERATIONS,
-        "salt_b64": base64.b64encode(salt).decode("ascii"),
-        "ciphertext": ciphertext,
-    }
+    """Encrypt a portable SwanGo backup using cross-compatible PBKDF2-SHA256 + AES-256-GCM."""
+    return encrypt_aes_gcm_envelope(payload, passphrase)
 
 
 def decrypt_backup_payload(envelope: dict[str, Any], passphrase: str) -> dict[str, Any]:
-    """Decrypt a passphrase-protected SwanGo backup envelope."""
+    """Decrypt an AES-256-GCM or legacy Fernet passphrase-protected SwanGo backup envelope."""
+    if envelope.get("cipher") == AES_GCM_CIPHER:
+        return decrypt_aes_gcm_envelope(envelope, passphrase)
     clean = passphrase.strip()
     if not clean:
         raise ValueError("Passphrase is required to decrypt this SwanGo backup.")
