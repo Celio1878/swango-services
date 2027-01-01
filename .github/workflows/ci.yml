@@ -124,11 +124,11 @@ jobs:
               sys.exit(1)
           PY
       - name: Install uv
-        uses: astral-sh/setup-uv@v7
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - name: Set up Python 3.12
-        run: uv python install 3.12
+        run: uv python install 3.13
       - name: Install dependencies
         run: uv sync --frozen --extra dev
       - name: Run Ruff linter
@@ -149,7 +149,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
         with:
-          terraform_version: "1.9.8"
+          terraform_version: "1.17.3"
       - name: Terraform format check
         working-directory: terraform
         run: terraform fmt -check
