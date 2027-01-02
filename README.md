@@ -3,8 +3,8 @@
 100% free, Apache-2.0 open-source, login-free, zero-cloud desktop orchestrator for **SwanGo** (`http://127.0.0.1:8020`).
 
 ## Stack
-- **API:** Python 3.12 + FastAPI (`<0.135.0`) + SQLModel (SQLite WAL `0o600`) + `PrivateNetworkAccessMiddleware` + `StrictOriginMiddleware`
-- **Market Warehouse & Reloads:** Embedded **DuckDB** + `dbt-duckdb` (9 Bronze / 6 Silver / 5 Gold models, 49 data-quality tests, publish-gated sync to local SQLite WAL, `APScheduler` nightly ETL, two-tier `/v1/markets/reload/quick` & `/etl/stream` SSE reload, and `read_only=True` `/warehouse/query` + `/ai/nl-to-sql`)
+- **API:** Python >=3.12,<3.14 (CI Python 3.13) + FastAPI (`<0.135.0`) + SQLModel (SQLite WAL `0o600`) + `PrivateNetworkAccessMiddleware` + `StrictOriginMiddleware` (`53` OpenAPI paths / `57` ops, `43` pytest [`42` CPU + `1` GPU])
+- **Market Warehouse & Reloads:** Embedded **DuckDB** + `dbt-duckdb` (`9` Bronze / `6` Silver / `5` Gold = **`49` dbt build nodes**: `11` SQL models + `36` data tests + `2` unit tests, publish-gated sync to local SQLite WAL, `APScheduler` nightly ETL, two-tier `/v1/markets/reload/quick` & `/etl/stream` SSE reload, and `read_only=True` `/warehouse/query` + `/ai/nl-to-sql`)
 - **Local Machine Learning Workbench (`/v1/ml/*`):** `numpy` + `scikit-learn` Walk-Forward Ridge / GradientBoosting Forecasting + EWMA Volatility Cones (chronological split before scaling), K-Means + Silhouette + 2D PCA Regime Clustering, Isolation Forest Market/Cashflow Anomaly Detection, and RandomForest Permutation Feature Importance
 - **Local AI (Text, Documents & Graphs — Zero Speech/TTS):**
   - Host Ollama two-lane (`llama3.1:latest` fast + `qwen3.5:9b` deep + `qwen3.5-fast:9b` CLIP vision, `trust_env=False`, `think: false`, `num_ctx=4096`) + model switcher (`model_override`)
